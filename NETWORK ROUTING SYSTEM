@@ -1,0 +1,80 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure for BST node
+struct Node
+{
+    int data;
+    struct Node *left, *right;
+};
+
+// Create new node
+struct Node* createNode(int value)
+{
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->left = newNode->right = NULL;
+    return newNode;
+}
+
+// Insert into BST
+struct Node* insert(struct Node* root, int value)
+{
+    if(root == NULL)
+        return createNode(value);
+
+    if(value < root->data)
+        root->left = insert(root->left, value);
+    else if(value > root->data)
+        root->right = insert(root->right, value);
+
+    return root;
+}
+
+// Inorder Traversal (Left-Root-Right)
+void inorder(struct Node* root)
+{
+    if(root != NULL)
+    {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+int main()
+{
+    int n;
+
+    scanf("%d", &n);
+
+    // Invalid input condition
+    if(n == -1)
+    {
+        printf("Invalid input.");
+        return 0;
+    }
+
+    int arr[100], newID;
+    struct Node* root = NULL;
+
+    // Read router IDs
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+        root = insert(root, arr[i]);
+    }
+
+    // Read new router ID
+    scanf("%d", &newID);
+
+    // Insert new router ID
+    root = insert(root, newID);
+
+    // Display inorder traversal
+    printf("Current Routing Table in appropriate order: ");
+
+    inorder(root);
+
+    return 0;
+}
