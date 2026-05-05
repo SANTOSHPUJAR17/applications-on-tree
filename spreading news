@@ -1,0 +1,90 @@
+#include <stdio.h>
+#include <string.h>
+
+int queue[20], front = -1, rear = -1;
+
+void enqueue(int x)
+{
+    if(front == -1)
+        front = 0;
+
+    queue[++rear] = x;
+}
+
+int dequeue()
+{
+    return queue[front++];
+}
+
+int isEmpty()
+{
+    return (front == -1 || front > rear);
+}
+
+void BFS(int graph[20][20], int v)
+{
+    int visited[20] = {0};
+
+    enqueue(0);
+    visited[0] = 1;
+
+    while(!isEmpty())
+    {
+        int node = dequeue();
+
+        printf("%d ", node);
+
+        for(int i = 0; i < v; i++)
+        {
+            if(graph[node][i] == 1 && visited[i] == 0)
+            {
+                visited[i] = 1;
+                enqueue(i);
+            }
+        }
+    }
+}
+
+int main()
+{
+    int v;
+    int graph[20][20] = {0};
+    char line[100];
+
+    // Read first line
+    fgets(line, sizeof(line), stdin);
+
+    // Invalid input case
+    if(line[0] == '0')
+    {
+        printf("Invalid Input.");
+        return 0;
+    }
+
+    // Extract vertices count
+    sscanf(line, "NUMBER OF VERTICES:%d", &v);
+
+    // Ignore vertices names line
+    fgets(line, sizeof(line), stdin);
+
+    // Read first edge line
+    fgets(line, sizeof(line), stdin);
+
+    int u, w;
+
+    // First edge after "EDGES:"
+    if(sscanf(line, "EDGES:%d %d", &u, &w) == 2)
+    {
+        graph[u][w] = 1;
+    }
+
+    // Remaining edges till EOF
+    while(scanf("%d%d", &u, &w) == 2)
+    {
+        graph[u][w] = 1;
+    }
+
+    BFS(graph, v);
+
+    return 0;
+}
